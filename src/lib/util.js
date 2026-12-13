@@ -97,3 +97,20 @@ export function useInView(options = { rootMargin: '300px' }) {
 }
 
 export const fold = (s) => String(s || '').toLocaleLowerCase('mn');
+
+// A tip's source as a short link: "Facebook" instead of the whole address.
+// Returns null for empty input; plain text (not a web address) has no href.
+const SOURCE_NAMES = {
+  'facebook.com': 'Facebook', 'fb.watch': 'Facebook', 'instagram.com': 'Instagram',
+  'youtube.com': 'YouTube', 'youtu.be': 'YouTube', 'tiktok.com': 'TikTok',
+};
+export function sourceLink(source) {
+  const text = String(source || '').trim();
+  if (!text) return null;
+  let url;
+  try { url = new URL(text); } catch { return { label: text, href: null }; }
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') return { label: text, href: null };
+  const host = url.hostname.replace(/^(www|m|web)\./, '');
+  const key = Object.keys(SOURCE_NAMES).find((d) => host === d || host.endsWith(`.${d}`));
+  return { label: key ? SOURCE_NAMES[key] : host, href: url.href };
+}

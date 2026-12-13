@@ -146,6 +146,12 @@ export default function Landing() {
         <a className="btn" href="#where" onClick={(e) => { e.preventDefault(); track('where_click', { from: 'mobile-bar' }); scrollToId('where'); }}>
           <Pin /> Хаанаас авах вэ?
         </a>
+        {content.messenger && content.messenger.enabled && (
+          <a className="mcta__msgr" href={content.messenger.link} target="_blank" rel="noopener noreferrer" aria-label="Messenger-ээр бичих"
+            onClick={() => track('messenger_click', { from: 'mobile-bar' })}>
+            <Chat size={22} />
+          </a>
+        )}
       </div>
       <Dialogs dialog={dialog} onClose={() => setDialog(null)} actions={actions} content={content} />
       <div className="toasts" role="status" aria-live="polite">

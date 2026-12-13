@@ -3,6 +3,7 @@ import { Modal } from './Modal.jsx';
 import { Privacy } from './Privacy.jsx';
 import { LocationForm, PartnerForm, QuestionForm, ReviewForm } from './Forms.jsx';
 import { VideoBox } from './Media.jsx';
+import { Source } from './Doctor.jsx';
 import { Arrow, Search } from './Icons.jsx';
 import { api, query, track } from '../lib/api.js';
 import { SECTIONS, TIP_KINDS } from '../data/static.js';
@@ -17,7 +18,7 @@ function TipView({ tip }) {
       </p>
       {tip.summary && <p className="lead lead--sm">{tip.summary}</p>}
       {tip.body ? tip.body.split(/\n{2,}/).map((p, i) => <p key={i}>{p}</p>) : <p>Дэлгэрэнгүй тайлбарыг удахгүй нэмнэ.</p>}
-      {tip.source && <p className="meta">Эх сурвалж: {tip.source}</p>}
+      {tip.source && <p className="meta"><Source source={tip.source} /></p>}
     </div>
   );
 }

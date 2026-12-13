@@ -1,14 +1,28 @@
 import { Arrow, Chat, Send } from './Icons.jsx';
 import { VideoBox, coverOf } from './Media.jsx';
 import { TIP_KINDS } from '../data/static.js';
-import { formatDate } from '../lib/util.js';
+import { formatDate, sourceLink } from '../lib/util.js';
+
+export function Source({ source }) {
+  const src = sourceLink(source);
+  if (!src) return null;
+  return (
+    <>
+      Эх сурвалж:{' '}
+      {src.href
+        ? <a className="meta__link" href={src.href} target="_blank" rel="noopener noreferrer">{src.label}</a>
+        : src.label}
+    </>
+  );
+}
 
 function metaLine(t) {
-  return [
+  const text = [
     [t.doctor_name, t.doctor_title].filter(Boolean).join(', '),
     formatDate(t.published_at),
-    t.source ? `Эх сурвалж: ${t.source}` : '',
   ].filter(Boolean).join(' · ');
+  if (!t.source) return text;
+  return <>{text}{text ? ' · ' : ''}<Source source={t.source} /></>;
 }
 
 export function Doctor({ tips, actions }) {

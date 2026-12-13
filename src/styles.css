@@ -106,6 +106,8 @@ section[id], footer[id] { scroll-margin-top: 68px; }
 .body { margin: 18px 0 0; max-width: 34em; color: var(--muted); }
 .body--tight { margin-top: 0; }
 .meta { margin: 0; font-size: 14px; color: var(--muted); }
+.meta__link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.meta__link:hover { color: var(--link); }
 
 /* Buttons and links */
 .btn {
@@ -551,19 +553,23 @@ html.menu-open .mcta { display: none; }
 .msgr:hover { transform: translateY(-2px); box-shadow: 0 20px 40px -14px rgba(10, 30, 24, 0.6); }
 html.menu-open .msgr, html.modal-open .msgr { display: none; }
 @media (max-width: 819px) {
-  .msgr { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); right: 16px; width: 56px; height: 56px; padding: 0; justify-content: center; }
-  .msgr span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* On narrow screens Messenger sits in the bottom bar, so it never floats over the page text. */
+  .msgr { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .msgr { transition: none; } }
 .mcta { display: none; }
 @media (max-width: 819px) {
   .mcta {
-    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    display: flex; gap: 10px; align-items: center; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
     padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
     background: var(--card); border-top: 1px solid var(--line);
     -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   }
-  .mcta .btn { width: 100%; }
+  .mcta .btn { flex: 1; min-width: 0; }
+  .mcta__msgr {
+    flex: none; display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 999px;
+    border: 1px solid var(--accent); color: var(--accent); background: var(--surface); text-decoration: none;
+  }
   .foot { padding-bottom: 110px; }
 }
 
